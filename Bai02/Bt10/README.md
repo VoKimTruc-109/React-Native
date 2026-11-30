@@ -1,4 +1,6 @@
-# VKT SHOP – Ứng dụng mua sắm thời trang và mỹ phẩm
+# VKT SHOP – Ứng dụng mua sắm Thời trang và Mỹ phẩm
+
+Link ứng dụng từ Expo: https://snack.expo.dev/@vkt-109/shoppingapp
 
 ## 1. Giới thiệu
 
