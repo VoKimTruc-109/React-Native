@@ -13,18 +13,31 @@ nhẹ nhàng, dễ nhìn.
 2. Cấu trúc thư mục
 
 FlashCardApp/
+
 ├── App.js
+
 ├── components/
+
 │   ├── DeckCard.js
+
 │   ├── Flashcard.js
+
 │   ├── ProgressBar.js
+
 │   ├── StudyControls.js
+
 │   └── ResultSummary.js
+
 ├── data/
+
 │   └── vocabulary.js
+
 └── screens/
+
     ├── HomeScreen.js
+    
     └── StudyScreen.js
+    
    
 5. Các màn hình và component
 5.1. Màn hình chọn bộ từ vựng -- HomeScreen 
