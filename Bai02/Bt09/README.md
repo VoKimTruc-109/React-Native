@@ -63,10 +63,17 @@ chuyển sang màn hình học tương ứng.
 StudyScreen quản lý quá trình học của bộ từ được chọn. Màn hình kết
 hợp các component ProgressBar, Flashcard và StudyControls.
 
-Các nội dung chính: - Hiển thị biểu tượng, tên và mô tả bộ từ. - Hiển
-thị tiến độ hiện tại. - Hiển thị Flashcard. - Cho phép đánh dấu từ đã
-nhớ hoặc cần ôn tập. - Cho phép chuyển sang từ tiếp theo hoặc quay lại
-từ trước.
+Các nội dung chính: 
+
+- Hiển thị biểu tượng, tên và mô tả bộ từ.
+
+- Hiển thị tiến độ hiện tại.
+
+- Hiển thị Flashcard.
+
+- Cho phép đánh dấu từ đã nhớ hoặc cần ôn tập.
+
+- Cho phép chuyển sang từ tiếp theo hoặc quay lại từ trước.
 
 ![StudyScreen](images/StudyScreen.png)
 
@@ -126,15 +133,15 @@ Màn hình còn có nút Học lại và Về trang chủ.
 
 Ảnh màn hình kết quả:
 
-![ResultSummary](images/ResultSummary,1.png)
+![ResultSummary](images/ResultSummary.1.png)
 
 Danh sách từ đã nhớ:
 
-![ResultSummary](images/ResultSummary,2.png)
+![ResultSummary](images/ResultSummary.2.png)
 
 Ảnh danh sách từ cần ôn tập:
 
-![ResultSummary](images/ResultSummary,3.png)
+![ResultSummary](images/ResultSummary.3.png)
 
 6. Kết luận
 Lingoland English vận dụng React Native Animated API để tạo hiệu ứng lật
