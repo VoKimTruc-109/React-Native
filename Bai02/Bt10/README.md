@@ -26,7 +26,7 @@ VKT SHOP là ứng dụng mua sắm trực tuyến được xây dựng bằng R
 ## 3. Cấu trúc thư mục
 
 ```
-VKT SHOP
+ShoppingApp
 ├── App.js
 ├── assets/
 │   └── banner.png
