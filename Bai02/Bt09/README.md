@@ -31,7 +31,8 @@ FlashCardApp/
 Màn hình trang chủ hiển thị tên ứng dụng, banner giới thiệu và danh sách
 bộ từ vựng. Người học chọn một bộ từ để bắt đầu.
 
-![Màn hình HomeScreen](HomeScreen.png)
+![Giao diện](images/HomeScreen.png)
+
 
 5.2. Component DeckCard
 DeckCard là thẻ đại diện cho một bộ từ vựng. Component hiển thị biểu
