@@ -7,11 +7,11 @@ Lingoland English là ứng dụng học từ vựng tiếng Anh được xây d
 bằng React Native và Expo. Ứng dụng cho phép người học chọn bộ từ vựng
 theo chủ đề, xem từ tiếng Anh, lật Flashcard để xem nghĩa tiếng Việt,
 đánh dấu trạng thái ghi nhớ và theo dõi kết quả học tập.
-
 Ứng dụng sử dụng tông màu Baby Pink -- Milky Cream để tạo giao diện
 nhẹ nhàng, dễ nhìn.
 
 2. Cấu trúc thư mục
+
 FlashCardApp/
 ├── App.js
 ├── components/
@@ -31,7 +31,7 @@ FlashCardApp/
 Màn hình trang chủ hiển thị tên ứng dụng, banner giới thiệu và danh sách
 bộ từ vựng. Người học chọn một bộ từ để bắt đầu.
 
-![Giao diện trang chủ](images/HomeScreen)
+![Màn hình HomeScreen](HomeScreen.png)
 
 5.2. Component DeckCard
 DeckCard là thẻ đại diện cho một bộ từ vựng. Component hiển thị biểu
