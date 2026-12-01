@@ -67,7 +67,7 @@ Hiển thị:
 
 Hình ảnh giao diện InfoBox:
 
-![InfoBox](DÁN_LINK_ẢNH_INFOBOX)
+![InfoBox](images/Thong-tin-man-hinh.png)
 
 **c. Category – Danh mục sản phẩm**
 
@@ -83,7 +83,7 @@ Khi người dùng chọn danh mục, ứng dụng lọc và hiển thị nhữn
 
 Hình ảnh giao diện Category:
 
-![Category](DÁN_LINK_ẢNH_CATEGORY)
+![Category](images/Danh-muc-san-pham.png)
 
 **d. Product List – Danh sách sản phẩm**
 
@@ -93,9 +93,9 @@ Số cột được điều chỉnh theo chiều rộng màn hình.
 
 Hình ảnh danh sách sản phẩm:
 
-![Product List](DÁN_LINK_ẢNH_PRODUCT_LIST)
+![Product List](images/Danh-sach-san-pham.png)
 
-### 4.2. ProductCard Component
+### 3.2. ProductCard Component
 
 **Tập tin:** `components/ProductCard.js`
 
@@ -120,72 +120,43 @@ Nhờ đó, một Component có thể tái sử dụng để hiển thị nhiề
 
 Hình ảnh giao diện ProductCard:
 
-![ProductCard](DÁN_LINK_ẢNH_PRODUCTCARD)
+![ProductCard](images/ProductCard.png)
 
-## 5. Mối quan hệ giữa các Component
+## 4. Mối quan hệ giữa các Component
 
-Sơ đồ cấu trúc ứng dụng:
-
-```text
-             APP COMPONENT
-                  |
-     +------------+------------+
-     |            |            |
-   Header       InfoBox     Category
-                  |
-             Product List
-                  |
-             ProductCard
-                  |
-        Hiển thị từng sản phẩm
-```
-
-Trong đó:
 - `App` là Component chính.
+
 - `ProductCard` là Component con được gọi và tái sử dụng trong danh sách sản phẩm.
+ 
 - Header, InfoBox, Category và Product List là các khu vực giao diện được xây dựng bên trong App, không phải các Component độc lập.
 
-## 6. Thiết kế giao diện Responsive
+## 5. Thiết kế giao diện Responsive
 
 Ứng dụng sử dụng `useWindowDimensions()` để lấy kích thước vùng hiển thị và tự động thay đổi số cột.
 
-| Chiều rộng màn hình | Số cột |
-|---|---:|
-| Nhỏ hơn 600 dp | 1 |
-| Từ 600 đến dưới 900 dp | 2 |
-| Từ 900 dp trở lên | 3 |
+Chiều rộng màn hình | Số cột 
+
+Nhỏ hơn 600 dp | 1 
+
+Từ 600 đến dưới 900 dp | 2 
+
+Từ 900 dp trở lên | 3 
 
 ### Giao diện một cột
 
-![Responsive 1 cột](DÁN_LINK_ẢNH_1_COT)
+![Responsive 1 cột](images/Giao-dien-1-cot.png)
 
 ### Giao diện hai cột
 
-![Responsive 2 cột](DÁN_LINK_ẢNH_2_COT)
+![Responsive 2 cột](images/Giao-dien-2-cot.png)
 
 ### Giao diện ba cột
 
-![Responsive 3 cột](DÁN_LINK_ẢNH_3_COT)
+![Responsive 3 cột](images/Giao-dien-3-cot.png)
 
 Khi kích thước cửa sổ thay đổi, `useWindowDimensions()` tự động cập nhật chiều rộng và chiều cao, giúp giao diện bố trí lại phù hợp.
 
-## 7. Bảng màu Mocha Luxury
-
-| Thành phần | Mã màu |
-|---|---|
-| Nền chính | `#F5EFE6` |
-| Nâu mocha | `#49372F` |
-| Nâu đậm | `#634B3D` |
-| Vàng đồng | `#B58B58` |
-| Nền thẻ | `#FFFCF7` |
-| Chữ mô tả | `#8A7667` |
-| Nền thông tin | `#E8DCCB` |
-
-Hình ảnh giao diện sau khi thay đổi màu sắc:
-
-![Mocha Luxury](DÁN_LINK_ẢNH_MOCHA)
-
-## 8. Kết quả đạt được
+## 6. Kết quả đạt được
 
 - Hiển thị chiều rộng và chiều cao vùng hiển thị.
 - Xác định hướng màn hình ngang hoặc dọc.
@@ -195,9 +166,5 @@ Hình ảnh giao diện sau khi thay đổi màu sắc:
 - Lọc sản phẩm theo danh mục.
 - Tách riêng và tái sử dụng ProductCard Component.
 - Thiết kế giao diện theo phong cách Mocha Luxury.
-
-## 9. Kết luận
-
-Thông qua bài tập, em đã vận dụng kiến thức React Native để xây dựng giao diện Responsive, sử dụng `useWindowDimensions()` để theo dõi kích thước màn hình và chia Component để tổ chức mã nguồn rõ ràng, dễ quản lý và tái sử dụng.
 
 **VKT PREMIUM STORE – Đẳng cấp trong từng phong cách.**
