@@ -55,7 +55,7 @@ Các thành phần giao diện bên trong App:
 
 Hình ảnh giao diện Header:
 
-![Header](images\Tieu-de-thuong-hieu.png)
+![Header](images/Tieu-de-thuong-hieu.png)
 
 **b. InfoBox – Thông tin màn hình**
 
