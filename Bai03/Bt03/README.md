@@ -2,7 +2,9 @@
 
 ### Đẳng cấp trong từng phong cách
 
+
  Link ứng dụng từ Expo: https://snack.expo.dev/@vkt-109/screenapp
+ 
 
 Ứng dụng VKT PREMIUM STORE được xây dựng bằng React Native, áp dụng kỹ thuật Responsive để giao diện tự động thích ứng với kích thước và hướng hiển thị của màn hình.
 
@@ -36,7 +38,7 @@ ScreenApp/
 
 Ứng dụng được xây dựng từ hai Component chính:
 
-### 4.1. App Component
+### 3.1. App Component
 
 **Tập tin:** `App.js`
 
@@ -53,7 +55,7 @@ Các thành phần giao diện bên trong App:
 
 Hình ảnh giao diện Header:
 
-![Header](DÁN_LINK_ẢNH_HEADER)
+![Header](images\Tieu-de-thuong-hieu.png)
 
 **b. InfoBox – Thông tin màn hình**
 
