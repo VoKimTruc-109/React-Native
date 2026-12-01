@@ -18,7 +18,7 @@ Xây dựng ứng dụng Quản lý thông tin bằng React Native trên Expo Sn
 
 Hiển thị tiêu đề, ba nút chức năng và khu vực kết quả.
 
-![Giao diện chính](images/giao-dien-chinh.jpg)
+![Giao diện chính](images/Giao-dien-chinh.jpg)
 
 ### 2.2. Chức năng Lưu thông tin
 
