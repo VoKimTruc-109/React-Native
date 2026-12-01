@@ -64,7 +64,7 @@ Chức năng:
 
 **Hình ảnh Component Header:**
 
-![Component Header](dán-ảnh-header-vào-đây)
+![Component Header](images/Header.png)
 
 ### 5.3. TextEditor.js
 
@@ -78,7 +78,7 @@ Chức năng:
 
 **Hình ảnh Component TextEditor:**
 
-![Component TextEditor](dán-ảnh-text-editor-vào-đây)
+![Component TextEditor](images/TextEditor.png)
 
 ### 5.4. ActionButton.js
 
@@ -92,7 +92,7 @@ Gồm 3 nút:
 
 **Hình ảnh Component ActionButton:**
 
-![Component ActionButton](dán-ảnh-action-button-vào-đây)
+![Component ActionButton](images/ActionButton.png)
 
 ### 5.5. CharacterCounter.js
 
@@ -105,7 +105,7 @@ Chức năng:
 
 **Hình ảnh Component CharacterCounter:**
 
-![Component CharacterCounter](dán-ảnh-character-counter-vào-đây)
+![Component CharacterCounter](images/CharacterCounter.png)
 
 ### 5.6. ClipboardResult.js
 
@@ -118,7 +118,7 @@ Chức năng:
 
 **Hình ảnh Component ClipboardResult:**
 
-![Component ClipboardResult](dán-ảnh-clipboard-result-vào-đây)
+![Component ClipboardResult](images/ClipboardResult.png)
 
 ## 6. Mô tả sự thay đổi giao diện khi thực hiện chức năng
 
@@ -131,7 +131,7 @@ Khi khởi chạy ứng dụng:
 
 **Hình ảnh:**
 
-![Giao diện ban đầu](dán-ảnh-giao-diện-ban-đầu-vào-đây)
+![Giao diện ban đầu](images/Giao-dien-ban-dau.png)
 
 ### 6.2. Khi nhập nội dung văn bản
 
@@ -141,7 +141,7 @@ Người dùng nhập văn bản vào ô nhập:
 
 **Hình ảnh:**
 
-![Giao diện khi nhập văn bản](dán-ảnh-khi-nhập-văn-bản-vào-đây)
+![Giao diện khi nhập văn bản](images/Khi-nhap-noi-dung.png)
 
 ### 6.3. Khi nhấn nút Sao chép
 
@@ -153,7 +153,7 @@ Người dùng nhập văn bản vào ô nhập:
 
 **Hình ảnh:**
 
-![Giao diện khi sao chép](dán-ảnh-khi-sao-chép-vào-đây)
+![Giao diện khi sao chép](images/Sao-chep.png)
 
 ### 6.4. Khi nhấn nút Dán
 
@@ -163,7 +163,7 @@ Người dùng nhập văn bản vào ô nhập:
 
 **Hình ảnh:**
 
-![Giao diện khi dán](dán-ảnh-khi-dán-vào-đây)
+![Giao diện khi dán](images/Dan.png)
 
 ### 6.5. Khi nhấn nút Xóa
 
@@ -174,61 +174,18 @@ Người dùng nhập văn bản vào ô nhập:
 
 **Hình ảnh:**
 
-![Giao diện khi xóa](dán-ảnh-khi-xóa-vào-đây)
-
+![Giao diện khi xóa](images/Xoa.png)
 ### 6.6. Khi không nhập nội dung mà nhấn Sao chép
 
 Ứng dụng kiểm tra dữ liệu đầu vào. Nếu ô nhập trống hoặc chỉ chứa khoảng trắng, ứng dụng không thực hiện sao chép và hiển thị thông báo yêu cầu nhập nội dung.
 
 **Hình ảnh:**
 
-![Thông báo kiểm tra dữ liệu](dán-ảnh-thông-báo-lỗi-vào-đây)
+![Thông báo kiểm tra dữ liệu](images/Khong-nhap-noi-dung-ma-sao-chep.png)
 
-## 7. Các thư viện và lệnh sử dụng
+## 7. Kết quả đạt được
 
-### Cài đặt thư viện
-
-```bash
-npx expo install expo-clipboard
-```
-
-### Import thư viện
-
-```javascript
-import * as Clipboard from 'expo-clipboard';
-```
-
-### Sao chép nội dung
-
-```javascript
-await Clipboard.setStringAsync(text);
-```
-
-### Đọc nội dung Clipboard
-
-```javascript
-const content = await Clipboard.getStringAsync();
-```
-
-### Quản lý trạng thái
-
-```javascript
-const [text, setText] = useState('');
-const [clipboardContent, setClipboardContent] = useState('');
-const [copiedText, setCopiedText] = useState('');
-const [message, setMessage] = useState('');
-```
-
-### Ẩn bàn phím
-
-```javascript
-Keyboard.dismiss();
-inputRef.current?.blur();
-```
-
-## 8. Kết quả đạt được
-
-Sau khi hoàn thành, ứng dụng thực hiện được các chức năng:
+Ứng dụng thực hiện được các chức năng:
 
 - Nhập nội dung văn bản.
 - Sao chép văn bản.
@@ -238,7 +195,3 @@ Sau khi hoàn thành, ứng dụng thực hiện được các chức năng:
 - Kiểm tra dữ liệu đầu vào.
 - Hiển thị thông báo cho từng thao tác.
 - Tự động ẩn bàn phím sau khi sao chép.
-
-## 9. Kết luận
-
-Thông qua bài thực hành, em đã hiểu cách sử dụng Clipboard API trong React Native để xây dựng chức năng sao chép và dán văn bản. Đồng thời, em đã vận dụng useState, useRef, TextInput, Pressable và cách chia giao diện thành các component riêng biệt để ứng dụng có cấu trúc rõ ràng, dễ quản lý và phát triển.
