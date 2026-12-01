@@ -53,10 +53,3 @@ Kết quả được xác nhận thoát tương ứng với xác nhận kết th
 
 ![Kết quả lựa chọn](images/Ket-qua-thoat.jpg)
 
-## 8. Kết luận
-
-Em đã hiểu và vận dụng được Alert API trong React Native để tạo thông báo, hộp thoại xác nhận và xử lý lựa chọn của người dùng.
-
-Đồng thời, em đã biết cách sử dụng useState, Pressable, onPress và Platform API để xây dựng giao diện có tính tương tác trên Expo Snack.
-
-
