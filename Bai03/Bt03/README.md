@@ -1,10 +1,8 @@
-# VKT PREMIUM STORE
-### Đẳng cấp trong từng phong cách
-
+# VKT PREMIUM STORE - Đẳng cấp trong từng phong cách
 
  Link ứng dụng từ Expo: https://snack.expo.dev/@vkt-109/screenapp
- 
 
+ 
 Ứng dụng VKT PREMIUM STORE được xây dựng bằng React Native, áp dụng kỹ thuật Responsive để giao diện tự động thích ứng với kích thước và hướng hiển thị của màn hình.
 
 Giao diện sử dụng phong cách **Mocha Luxury**, kết hợp ba màu chủ đạo: nâu mocha, kem và vàng đồng.
