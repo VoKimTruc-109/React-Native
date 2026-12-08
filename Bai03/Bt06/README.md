@@ -83,7 +83,7 @@ const filteredNotes = notes.filter((note) => {
 
 Ảnh giao diện:
 
-<img src="images/Giao-dien.jpg" width="150">
+<img src="images/Giao-dien.jpg" width="250">
 4.2. NoteEditor.js -- Component tạo và chỉnh sửa ghi chú
 Chức năng: - Nhập tiêu đề và nội dung ghi chú. - Chọn danh mục: Học
 tập, Công việc, Cá nhân hoặc Khác. - Đánh dấu ghi chú quan trọng. - Lưu
