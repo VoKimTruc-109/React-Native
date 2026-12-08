@@ -1,6 +1,6 @@
-MY NOTES -- Ứng dụng ghi chú
+## MY NOTES -- Ứng dụng ghi chú
 
-1. Giới thiệu
+## 1. Giới thiệu
 
 MY NOTES là ứng dụng ghi chú được xây dựng bằng React Native và Expo. Ứng dụng hỗ trợ quản lý ghi chú cá nhân, phân loại nội dung, đánh dấu ghi chú quan trọng, tìm kiếm, sao chép / dán và lưu dữ liệu trên thiết bị.
 
@@ -128,7 +128,11 @@ const handlePaste = async () => {
 
 ## - Trang chỉnh sửa 
 
-<img src="images/Sửa.jpg" width="300">  <img src="images/Cap-nhat-sau-khi-sua.jpg" width="300">
+<img src="images/Sửa.jpg" width="300">  
+
+## Cập nhật sau khi sửa
+
+<img src="images/Cap-nhat-sau-khi-sua.jpg" width="500">
 
 ## - Sao chép và dán nội dung từ Clipboard
 
@@ -215,7 +219,7 @@ Trong đó, SWIPE_THRESHOLD là ngưỡng khoảng cách vuốt để tránh tha
 
 ## - Thanh lọc của ghi chú
 
-<img src="images/Thanh-loc.jpg" width="300">
+<img src="images/Thanh-loc.jpg" width="600">
 
 ## - Lọc cá nhân 
 
@@ -245,7 +249,7 @@ Trong đó, SWIPE_THRESHOLD là ngưỡng khoảng cách vuốt để tránh tha
 
 ## - Thanh tìm kiếm tên ghi chú 
 
-<img src="images/Thanh-tim-kiem.jpg" width="300">
+<img src="images/Thanh-tim-kiem.jpg" width="600">
 
 ## - Kết quả tìm kiếm
 
