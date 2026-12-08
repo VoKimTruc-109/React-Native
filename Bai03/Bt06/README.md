@@ -182,7 +182,7 @@ Trong đó, SWIPE_THRESHOLD là ngưỡng khoảng cách vuốt để tránh tha
 
 ## Vuốt sang phải để đánh dấu quan trọng
 
-<img src="images/Thao-tac-danh-dau.jpg" width="300">
+<img src="images/Thao-tac-danh-dau.jpg" width="500">
 
 ## 4.4. FilterBar.js -- Component lọc ghi chú
 
@@ -262,26 +262,40 @@ Trong đó, SWIPE_THRESHOLD là ngưỡng khoảng cách vuốt để tránh tha
 ## Lưu các mã màu dùng chung và danh sách danh mục, bộ lọc.
 
 export const COLORS = {
+
   navy: '#142B4A',
+  
   blue: '#244D78',
+  
   lightBlue: '#EAF1F8',
+  
   white: '#FFFFFF',
+  
   background: '#F4F7FB',
+  
   text: '#172B46',
+  
   gray: '#8291A5',
+  
   border: '#E1E8F0',
+  
   red: '#E05252',
+  
   yellow: '#F5B942',
+  
   green: '#278568',
+  
 };
 
 ## Các danh mục ghi chú:
 
 export const CATEGORIES = [
+
   'Học tập',
   'Công việc',
   'Cá nhân',
   'Khác',
+  
 ];
 
 ## 5.2. services/storage.js
@@ -291,28 +305,47 @@ Sử dụng AsyncStorage để lưu danh sách ghi chú và bản nháp trên th
 ## Lưu danh sách ghi chú:
 
 export const saveNotes = async (notes) => {
+
   try {
+  
     await AsyncStorage.setItem(
+    
       NOTES_KEY,
+      
       JSON.stringify(notes)
+      
     );
+    
     return true;
+    
   } catch (error) {
+  
     console.log('Lỗi lưu ghi chú:', error);
+    
     return false;
+    
   }
+  
 };
 
 ## Đọc danh sách ghi chú:
 
 export const loadNotes = async () => {
+
   try {
+  
     const data = await AsyncStorage.getItem(NOTES_KEY);
+    
     return data ? JSON.parse(data) : [];
+    
   } catch (error) {
+  
     console.log('Lỗi đọc ghi chú:', error);
+    
     return [];
+    
   }
+  
 };
 
 ## Ảnh tự lưu và khôi phục nội dung đang soạn khi người dùng chuyển ứng dụng xuống background và mở lại ứng dụng. 
@@ -323,24 +356,39 @@ export const loadNotes = async () => {
 
 ## API / thành phần   Mục đích sử dụng
    AsyncStorage       Lưu và đọc ghi chú, lưu và khôi phục bản nháp
+   
    AppState           Theo dõi khi ứng dụng chuyển sang nền hoặc hoạt động lại
+   
    Clipboard          Sao chép và dán nội dung ghi chú
+   
    Keyboard           Ẩn bàn phím khi lưu hoặc đóng trình soạn thảo
+   
    PanResponder       Nhận biết thao tác vuốt trên thẻ ghi chú
+   
    Alert              Hiển thị thông báo và xác nhận trước khi xóa
 
 ## Ví dụ theo dõi trạng thái ứng dụng:
 
 const subscription = AppState.addEventListener(
+
   'change',
+  
   (nextAppState) => {
+  
     if (
+    
       nextAppState === 'background' ||
+      
       nextAppState === 'inactive'
+      
     ) {
+    
       // Lưu bản nháp và dữ liệu cần thiết
+      
     }
+    
   }
+  
 );
 
 return () => subscription.remove();
