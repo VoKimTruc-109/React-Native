@@ -19,30 +19,48 @@ Giao diện sử dụng tông màu xanh navy -- trắng, hướng đến sự đ
 - Alert: hiển thị hộp thoại xác nhận xóa.
 
 3. Cấu trúc thư mục
+
 MY-NOTES/
 ├── App.js
+
 ├── components/
+
 │   ├── FilterBar.js
+
 │   ├── NoteCard.js
+
 │   ├── NoteEditor.js
+
 │   └── SearchBar.js
+
 ├── constants/
+
 │   └── colors.js
+
 └── services/
+
     └── storage.js
+    
 4. Mô tả các component
+
 4.1. App.js -- Component chính
-Chức năng: - Quản lý danh sách ghi chú và trạng thái giao diện. - Mở
-màn hình tạo mới, chỉnh sửa và đóng trình soạn thảo. - Kết hợp tìm kiếm
-với bộ lọc ghi chú. - Lưu dữ liệu và bản nháp. - Xử lý thao tác xóa,
-đánh dấu quan trọng.
+
+Chức năng: 
+- Quản lý danh sách ghi chú và trạng thái giao diện.
+- Mở màn hình tạo mới, chỉnh sửa và đóng trình soạn thảo. 
+- Kết hợp tìm kiếm với bộ lọc ghi chú.
+- Lưu dữ liệu và bản nháp.
+- Xử lý thao tác xóa, đánh dấu quan trọng.
 
 Một số đoạn code tiêu biểu:
+
 const [notes, setNotes] = useState([]);
 const [search, setSearch] = useState('');
 const [filter, setFilter] = useState('Tất cả');
 const [editorOpen, setEditorOpen] = useState(false);
+
 Lọc ghi chú theo từ khóa và bộ lọc:
+
 const filteredNotes = notes.filter((note) => {
   const keyword = search.toLowerCase().trim();
 
@@ -62,11 +80,10 @@ const filteredNotes = notes.filter((note) => {
 
   return matchesSearch && matchesFilter;
 });
-Ảnh giao diện:
-Thêm ảnh chụp màn hình trang danh sách ghi chú vào thư mục
-screenshots với tên home.png.
 
-![Giao diện trang chủ](screenshots/home.png)
+Ảnh giao diện:
+
+<img src="images/Giao-dien.jpg" width="150">
 4.2. NoteEditor.js -- Component tạo và chỉnh sửa ghi chú
 Chức năng: - Nhập tiêu đề và nội dung ghi chú. - Chọn danh mục: Học
 tập, Công việc, Cá nhân hoặc Khác. - Đánh dấu ghi chú quan trọng. - Lưu
