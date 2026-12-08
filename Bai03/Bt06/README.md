@@ -1,13 +1,13 @@
 MY NOTES -- Ứng dụng ghi chú
-1. Giới thiệu
-MY NOTES là ứng dụng ghi chú được xây dựng bằng React Native và
-Expo. Ứng dụng hỗ trợ quản lý ghi chú cá nhân, phân loại nội dung,
-đánh dấu ghi chú quan trọng, tìm kiếm, sao chép/dán và lưu dữ liệu trên
-thiết bị.
 
-Giao diện sử dụng tông màu xanh navy -- trắng, hướng đến sự đơn
-giản, rõ ràng và dễ sử dụng.
+1. Giới thiệu
+
+MY NOTES là ứng dụng ghi chú được xây dựng bằng React Native và Expo. Ứng dụng hỗ trợ quản lý ghi chú cá nhân, phân loại nội dung, đánh dấu ghi chú quan trọng, tìm kiếm, sao chép / dán và lưu dữ liệu trên thiết bị.
+
+Giao diện sử dụng tông màu xanh navy -- trắng, hướng đến sự đơn giản, rõ ràng và dễ sử dụng.
+
 2. Công nghệ và API sử dụng
+
 - React Native
 - Expo
 - @react-native-async-storage/async-storage: lưu ghi chú và bản
@@ -17,6 +17,7 @@ giản, rõ ràng và dễ sử dụng.
 - Keyboard: điều khiển bàn phím.
 - PanResponder: xử lý thao tác vuốt trên ghi chú.
 - Alert: hiển thị hộp thoại xác nhận xóa.
+
 3. Cấu trúc thư mục
 MY-NOTES/
 ├── App.js
