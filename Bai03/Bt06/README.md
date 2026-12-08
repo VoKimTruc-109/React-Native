@@ -1,5 +1,7 @@
 ## MY NOTES -- Ứng dụng ghi chú
 
+Link ứng dụng từ Expo: https://snack.expo.dev/@vkt-109/offlinenoteapp
+
 ## 1. Giới thiệu
 
 MY NOTES là ứng dụng ghi chú được xây dựng bằng React Native và Expo. Ứng dụng hỗ trợ quản lý ghi chú cá nhân, phân loại nội dung, đánh dấu ghi chú quan trọng, tìm kiếm, sao chép / dán và lưu dữ liệu trên thiết bị.
