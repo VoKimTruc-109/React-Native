@@ -202,17 +202,21 @@ const updateSetting = (key, value) => {
 
 <img src="images/Thong-tin-ca-nhan-EL.jpg" width="300">
 
-4.3. ThemeSettings.js -- Cài đặt giao diện
-Component sử dụng Switch để chuyển đổi giữa chế độ sáng và tối.
+## 4.3. ThemeSettings.js -- Cài đặt giao diện
 
-Cập nhật trạng thái giao diện:
+- Component sử dụng Switch để chuyển đổi giữa chế độ sáng và tối.
+
+- Cập nhật trạng thái giao diện:
+
 const toggleTheme = (value) => {
   setSettings(prev => ({
     ...prev,
     isDarkMode: value,
   }));
 };
-Switch chuyển đổi giao diện:
+
+- Switch chuyển đổi giao diện:
+
 <Switch
   value={settings.isDarkMode}
   onValueChange={toggleTheme}
@@ -222,25 +226,30 @@ Switch chuyển đổi giao diện:
   }}
   thumbColor="#FFFFFF"
 />
-Hình ảnh chế độ sáng:
-Thêm ảnh tại docs/images/theme-light.png.
 
+## Hình ảnh chế độ sáng:
 
-Hình ảnh chế độ tối:
-Thêm ảnh tại docs/images/theme-dark.png.
+<img src="images/Che-do-sang.jpg" width="300">
 
+## Hình ảnh chế độ tối:
 
-4.4. NotificationSettings.js -- Cài đặt thông báo
-Component cho phép người dùng bật hoặc tắt tùy chọn nhận thông báo.
+<img src="images/Che-do-toi.jpg" width="300">
 
-Cập nhật trạng thái thông báo:
+## 4.4. NotificationSettings.js -- Cài đặt thông báo
+
+- Component cho phép người dùng bật hoặc tắt tùy chọn nhận thông báo.
+
+- Cập nhật trạng thái thông báo:
+
 const toggleNotifications = (value) => {
   setSettings(prev => ({
     ...prev,
     notifications: value,
   }));
 };
-Switch bật/tắt thông báo:
+
+- Switch bật/tắt thông báo:
+
 <Switch
   value={settings.notifications}
   onValueChange={toggleNotifications}
@@ -250,18 +259,22 @@ Switch bật/tắt thông báo:
   }}
   thumbColor="#FFFFFF"
 />
-Hình ảnh component thông báo:
-Thêm ảnh tại docs/images/notification-settings.png.
 
+## Hình ảnh component thông báo:
 
-4.5. storage.js -- Lưu trữ dữ liệu
-File này sử dụng AsyncStorage để lưu, đọc và xóa cấu hình cài đặt.
+<img src="images/Thong-bao.jpg" width="300">
 
-Import AsyncStorage và khai báo khóa lưu trữ:
+## 4.5. storage.js -- Lưu trữ dữ liệu
+
+- File này sử dụng AsyncStorage để lưu, đọc và xóa cấu hình cài đặt.
+
+- Import AsyncStorage và khai báo khóa lưu trữ:
+
 import AsyncStorage from '@react-native-async-storage/async-storage';
-
 const SETTINGS_KEY = '@personal_settings';
-Lưu cấu hình:
+
+- Lưu cấu hình:
+
 export const saveSettings = async (settings) => {
   try {
     await AsyncStorage.setItem(
@@ -272,7 +285,9 @@ export const saveSettings = async (settings) => {
     console.log('Lỗi lưu cài đặt:', error);
   }
 };
-Đọc cấu hình:
+
+- Đọc cấu hình:
+
 export const loadSettings = async () => {
   try {
     const data = await AsyncStorage.getItem(SETTINGS_KEY);
@@ -282,7 +297,9 @@ export const loadSettings = async () => {
     return null;
   }
 };
-Xóa cấu hình đã lưu:
+
+- Xóa cấu hình đã lưu:
+
 export const resetSettings = async () => {
   try {
     await AsyncStorage.removeItem(SETTINGS_KEY);
@@ -290,11 +307,13 @@ export const resetSettings = async () => {
     console.log('Lỗi khôi phục cài đặt:', error);
   }
 };
-4.6. colors.js -- Màu sắc và giá trị mặc định
-File khai báo bảng màu cho giao diện sáng/tối và cấu hình mặc định của
-ứng dụng.
 
-Cấu hình mặc định:
+## 4.6. colors.js -- Màu sắc và giá trị mặc định
+
+- File khai báo bảng màu cho giao diện sáng/tối và cấu hình mặc định của ứng dụng.
+
+- Cấu hình mặc định:
+
 export const DEFAULT_SETTINGS = {
   fullName: '',
   email: '',
@@ -303,32 +322,44 @@ export const DEFAULT_SETTINGS = {
   isDarkMode: false,
   notifications: true,
 };
-Hình ảnh màu sắc giao diện:
-Có thể bổ sung ảnh thể hiện bảng màu hoặc giao diện sáng/tối tại
-docs/images/color-theme.png.
 
+## Hình ảnh màu sắc giao diện:
 
-4.7. translations.js -- Nội dung đa ngôn ngữ
-File chứa nội dung hiển thị bằng Tiếng Việt và English. App.js lấy nội
-dung tương ứng theo lựa chọn của người dùng.
-const t =
-  TRANSLATIONS[settings.language] || TRANSLATIONS.vi;
-Cỡ chữ được điều chỉnh bằng hệ số:
+- Giao diện sáng
+  
+<img src="images/Sang.jpg" width="300">
+
+- Giao diện tối
+
+<img src="images/Toi.jpg" width="300">
+
+## 4.7. translations.js -- Nội dung đa ngôn ngữ
+
+- File chứa nội dung hiển thị bằng Tiếng Việt và English. App.js lấy nội dung tương ứng theo lựa chọn của người dùng.
+
+const t = TRANSLATIONS[settings.language] || TRANSLATIONS.vi;
+
+- Cỡ chữ được điều chỉnh bằng hệ số:
+  
 const fontScale = {
   small: 0.85,
   medium: 1,
   large: 1.2,
 }[settings.fontSize] || 1;
-4.8. Khôi phục cài đặt mặc định
-Khi người dùng nhấn nút khôi phục, ứng dụng hiển thị hộp thoại xác nhận.
-Nếu người dùng đồng ý, ứng dụng xóa cấu hình cũ, lưu cấu hình mặc định
-và cập nhật giao diện.
 
-Mở hộp thoại:
+## 4.8. Khôi phục cài đặt mặc định
+
+- Khi người dùng nhấn nút khôi phục, ứng dụng hiển thị hộp thoại xác nhận.
+- Nếu người dùng đồng ý, ứng dụng xóa cấu hình cũ, lưu cấu hình mặc định và cập nhật giao diện.
+
+- Mở hộp thoại:
+  
 const handleReset = () => {
   setShowResetModal(true);
 };
-Xác nhận khôi phục:
+
+- Xác nhận khôi phục:
+  
 const confirmReset = async () => {
   await resetSettings();
 
@@ -338,17 +369,19 @@ const confirmReset = async () => {
   setSettings(defaultData);
   setShowResetModal(false);
 };
-Hình ảnh hộp thoại xác nhận:
-Thêm ảnh tại docs/images/reset-confirmation.png.
 
+## Hình ảnh hộp thoại xác nhận:
 
-Hình ảnh sau khi khôi phục:
-Thêm ảnh tại docs/images/reset-default.png.
+<img src="images/Khoi-phuc.jpg" width="300">
 
+## Hình ảnh sau khi khôi phục:
 
-5. Kiểm thử ứng dụng
-  STT   Nội dung kiểm thử           Kết quả mong đợi
-  1     Nhập họ tên và email        Hiển thị đúng thông tin đã nhập
+<img src="images/Sau-khi-khoi-phuc.jpg" width="300">
+
+## 5. Kiểm thử ứng dụng
+
+STT   Nội dung kiểm thử           Kết quả mong đợi
+1     Nhập họ tên và email        Hiển thị đúng thông tin đã nhập
 2     Chọn English                Nội dung giao diện chuyển sang tiếng Anh
 3     Chọn cỡ chữ Nhỏ, Vừa, Lớn   Kích thước chữ thay đổi tương ứng
 4     Bật/tắt giao diện tối       Màu sắc giao diện thay đổi
@@ -356,31 +389,23 @@ Thêm ảnh tại docs/images/reset-default.png.
 6     Đóng và mở lại ứng dụng     Các cài đặt đã lưu được khôi phục
 7     Nhấn nút khôi phục          Hiển thị hộp thoại xác nhận
 8     Xác nhận khôi phục          Các cài đặt trở về giá trị mặc định
-Kết quả kiểm thử lưu dữ liệu
-Thực hiện nhập thông tin, thay đổi ngôn ngữ, cỡ chữ, giao diện và trạng
-thái thông báo. Sau đó đóng ứng dụng hoàn toàn và mở lại để kiểm tra dữ
-liệu.
-Thêm ảnh chụp màn hình trước khi đóng ứng dụng tại
-docs/images/before-reopen.png.
 
+## Kết quả kiểm thử lưu dữ liệu: Thực hiện nhập thông tin, thay đổi ngôn ngữ, cỡ chữ, giao diện và trạng thái thông báo. Sau đó đóng ứng dụng hoàn toàn và mở lại để kiểm tra dữ liệu.
 
-Thêm ảnh chụp màn hình sau khi mở lại ứng dụng tại
-docs/images/after-reopen.png.
+## Ảnh chụp màn hình trước khi đóng ứng dụng
 
+<img src="images/Truoc.jpg" width="300">
 
-6. Hướng dẫn chạy ứng dụng
-1. Cài đặt các dependencies của dự án.
-2. Mở dự án bằng Expo Snack hoặc môi trường Expo đã cấu hình.
-3. Chạy ứng dụng trên thiết bị hoặc môi trường được hỗ trợ.
-4. Thay đổi các tùy chọn và kiểm tra giao diện.
-5. Đóng ứng dụng, mở lại và kiểm tra khả năng khôi phục dữ liệu.
-7. Kết luận
-PersonalSettings cung cấp các chức năng quản lý thông tin cá nhân và tùy
-chỉnh trải nghiệm sử dụng. Ứng dụng sử dụng AsyncStorage để lưu cấu hình
-cục bộ, tự động đọc lại khi khởi động và hỗ trợ khôi phục cài đặt mặc
-định có xác nhận.
+## Ảnh chụp màn hình sau khi mở lại ứng dụng 
 
-Lưu ý khi hoàn thiện README: Các đường dẫn ảnh trong tài liệu là vị
-trí ảnh minh họa dự kiến. Hãy tạo thư mục docs/images/, chụp màn hình
-ứng dụng thực tế và lưu ảnh đúng tên tương ứng để hình ảnh hiển thị trên
-GitHub.
+<img src="images/Sau.jpg" width="300">
+
+## 6. Hướng dẫn chạy ứng dụng
+
+- Cài đặt các dependencies của dự án.
+- Mở dự án bằng Expo Snack hoặc môi trường Expo đã cấu hình.
+- Chạy ứng dụng trên thiết bị hoặc môi trường được hỗ trợ.
+- Thay đổi các tùy chọn và kiểm tra giao diện.
+- Đóng ứng dụng, mở lại và kiểm tra khả năng khôi phục dữ liệu.
+
+## Kết luận: My Settings cung cấp các chức năng quản lý thông tin cá nhân và tùy chỉnh trải nghiệm sử dụng. Ứng dụng sử dụng AsyncStorage để lưu cấu hình cục bộ, tự động đọc lại khi khởi động và hỗ trợ khôi phục cài đặt mặc định có xác nhận.
