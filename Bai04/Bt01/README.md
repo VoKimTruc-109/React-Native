@@ -18,15 +18,15 @@ My Settings là ứng dụng React Native được xây dựng bằng Expo, cho 
 
 ## 2. Công nghệ và thư viện
 
-  Công nghệ                                 | thư viện Phiên bản Mục đích
+  Công nghệ | thư viện Phiên bản Mục đích
   
-  React Native                              : Theo Expo SDK của dự án Xây dựng ứng dụng di động
+  React Native : Theo Expo SDK của dự án Xây dựng ứng dụng di động
   
-  react-native-paper                        : 4.9.2 Hỗ trợ các thành phần giao diện
+  react-native-paper : 4.9.2 Hỗ trợ các thành phần giao diện
   
-  @expo/vector-icons                        : ^15.0.2 Hiển thị biểu tượng
+  @expo/vector-icons : ^15.0.2 Hiển thị biểu tượng
   
-  react-native-safe-area-context            : ~5.7.0 Quản lý vùng hiển thị an toàn
+  react-native-safe-area-context : ~5.7.0 Quản lý vùng hiển thị an toàn
   
   @react-native-async-storage/async-storage : 2.2.0 Lưu và đọc cấu hình cục bộ
   
