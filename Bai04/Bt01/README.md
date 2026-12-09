@@ -129,24 +129,29 @@ useEffect(() => {
 <img src="images/Giao-dien.jpg" width="300">
 
 
-4.2. ProfileSettings.js -- Thông tin cá nhân
-Component này cho phép người dùng nhập họ tên, email và lựa chọn ngôn
-ngữ, cỡ chữ.
+## 4.2. ProfileSettings.js -- Thông tin cá nhân
 
-Cập nhật họ tên và email:
+- Component này cho phép người dùng nhập họ tên, email và lựa chọn ngôn ngữ, cỡ chữ.
+
+- Cập nhật họ tên và email:
+
 const updateSetting = (key, value) => {
   setSettings(prev => ({
     ...prev,
     [key]: value,
   }));
 };
-Ô nhập họ tên:
+
+- Ô nhập họ tên:
+
 <TextInput
   value={settings.fullName}
   onChangeText={value => updateSetting('fullName', value)}
   placeholder={t.fullNamePlaceholder}
 />
-Ô nhập email:
+
+- Ô nhập email:
+
 <TextInput
   value={settings.email}
   onChangeText={value => updateSetting('email', value)}
@@ -154,7 +159,9 @@ const updateSetting = (key, value) => {
   keyboardType="email-address"
   autoCapitalize="none"
 />
-Chọn ngôn ngữ:
+
+- Chọn ngôn ngữ:
+  
 <OptionButton
   label={t.vietnamese}
   selected={settings.language === 'vi'}
@@ -166,7 +173,9 @@ Chọn ngôn ngữ:
   selected={settings.language === 'en'}
   onPress={() => updateSetting('language', 'en')}
 />
-Chọn cỡ chữ:
+
+- Chọn cỡ chữ:
+
 <OptionButton
   label={t.small}
   selected={settings.fontSize === 'small'}
@@ -184,14 +193,14 @@ Chọn cỡ chữ:
   selected={settings.fontSize === 'large'}
   onPress={() => updateSetting('fontSize', 'large')}
 />
-Hình ảnh component thông tin cá nhân:
-Thêm ảnh chụp màn hình tại docs/images/profile-settings.png.
 
+## Hình ảnh component thông tin cá nhân:
 
-Hình ảnh thay đổi ngôn ngữ và cỡ chữ:
-Thêm ảnh chụp màn hình sau khi chọn English và cỡ chữ Lớn tại
-docs/images/language-font-size.png.
+<img src="images/Thong-tin-ca-nhan-TV.jpg" width="300">
 
+## Hình ảnh thay đổi ngôn ngữ và cỡ chữ:
+
+<img src="images/Thong-tin-ca-nhan-EL.jpg" width="300">
 
 4.3. ThemeSettings.js -- Cài đặt giao diện
 Component sử dụng Switch để chuyển đổi giữa chế độ sáng và tối.
