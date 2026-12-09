@@ -381,16 +381,25 @@ const confirmReset = async () => {
 ## 5. Kiểm thử ứng dụng
 
 STT   Nội dung kiểm thử           Kết quả mong đợi
+
 1     Nhập họ tên và email        Hiển thị đúng thông tin đã nhập
+
 2     Chọn English                Nội dung giao diện chuyển sang tiếng Anh
+
 3     Chọn cỡ chữ Nhỏ, Vừa, Lớn   Kích thước chữ thay đổi tương ứng
+
 4     Bật/tắt giao diện tối       Màu sắc giao diện thay đổi
+
 5     Bật/tắt thông báo           Switch thể hiện đúng trạng thái
+
 6     Đóng và mở lại ứng dụng     Các cài đặt đã lưu được khôi phục
+
 7     Nhấn nút khôi phục          Hiển thị hộp thoại xác nhận
+
 8     Xác nhận khôi phục          Các cài đặt trở về giá trị mặc định
 
-## Kết quả kiểm thử lưu dữ liệu: Thực hiện nhập thông tin, thay đổi ngôn ngữ, cỡ chữ, giao diện và trạng thái thông báo. Sau đó đóng ứng dụng hoàn toàn và mở lại để kiểm tra dữ liệu.
+## Kết quả kiểm thử lưu dữ liệu: 
+Thực hiện nhập thông tin, thay đổi ngôn ngữ, cỡ chữ, giao diện và trạng thái thông báo. Sau đó đóng ứng dụng hoàn toàn và mở lại để kiểm tra dữ liệu.
 
 ## Ảnh chụp màn hình trước khi đóng ứng dụng
 
