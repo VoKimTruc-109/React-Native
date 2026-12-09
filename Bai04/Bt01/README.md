@@ -1,30 +1,32 @@
-PersonalSettings -- Ứng dụng cài đặt cá nhân
-1. Giới thiệu
-PersonalSettings là ứng dụng React Native được xây dựng bằng Expo,
-cho phép người dùng quản lý thông tin cá nhân và tùy chỉnh các thiết lập
-của ứng dụng.
+## My Settings -- Ứng dụng cài đặt cá nhân
 
-Ứng dụng hỗ trợ: - Nhập và chỉnh sửa họ tên, email. - Chọn ngôn ngữ
-Tiếng Việt hoặc English. - Thay đổi cỡ chữ Nhỏ, Vừa hoặc Lớn. - Chuyển
-đổi giao diện sáng và tối. - Bật hoặc tắt thông báo bằng Switch. - Lưu
-cấu hình bằng @react-native-async-storage/async-storage. - Tự động
-khôi phục cấu hình khi mở lại ứng dụng. - Khôi phục cài đặt mặc định với
-hộp thoại xác nhận.
-2. Công nghệ và thư viện
-  Công nghệ / thư viện                                             Phiên bản Mục đích
-  React Native                                       Theo Expo SDK của dự án Xây dựng ứng dụng di
-động
+Link ứng dụng từ Expo: https://snack.expo.dev/@vkt-109/settingsapp
 
-  react-native-paper                                                 4.9.2 Hỗ trợ các thành phần
-giao diện
+## 1. Giới thiệu
 
-  @expo/vector-icons                                              ^15.0.2 Hiển thị biểu tượng
+My Settings là ứng dụng React Native được xây dựng bằng Expo, cho phép người dùng quản lý thông tin cá nhân và tùy chỉnh các thiết lập của ứng dụng.
 
-  react-native-safe-area-context                                   ~5.7.0 Quản lý vùng hiển thị
-an toàn
-@react-native-async-storage/async-storage                          2.2.0 Lưu và đọc cấu hình
-cục bộ
-3. Cấu trúc thư mục
+## Ứng dụng hỗ trợ: 
+- Nhập và chỉnh sửa họ tên, email.
+- Chọn ngôn ngữ Tiếng Việt hoặc English.
+- Thay đổi cỡ chữ Nhỏ, Vừa hoặc Lớn.
+- Chuyển đổi giao diện sáng và tối.
+- Bật hoặc tắt thông báo bằng Switch.
+- Lưu cấu hình bằng @react-native-async-storage/async-storage.
+- Tự động khôi phục cấu hình khi mở lại ứng dụng.
+- Khôi phục cài đặt mặc định với hộp thoại xác nhận.
+
+## 2. Công nghệ và thư viện
+
+  Công nghệ                                 | thư viện Phiên bản Mục đích
+  
+  React Native                              : Theo Expo SDK của dự án Xây dựng ứng dụng di động
+  react-native-paper                        : 4.9.2 Hỗ trợ các thành phần giao diện
+  @expo/vector-icons                        : ^15.0.2 Hiển thị biểu tượng
+  react-native-safe-area-context            : ~5.7.0 Quản lý vùng hiển thị an toàn
+  @react-native-async-storage/async-storage : 2.2.0 Lưu và đọc cấu hình cục bộ
+  
+## 3. Cấu trúc thư mục
 PersonalSettings/
 ├── App.js
 ├── components/
