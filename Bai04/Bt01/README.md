@@ -31,31 +31,46 @@ My Settings là ứng dụng React Native được xây dựng bằng Expo, cho 
   @react-native-async-storage/async-storage : 2.2.0 Lưu và đọc cấu hình cục bộ
   
 ## 3. Cấu trúc thư mục
-PersonalSettings/
-├── App.js
-├── components/
-│   ├── ProfileSettings.js
-│   ├── ThemeSettings.js
-│   └── NotificationSettings.js
-├── constants/
-│   ├── colors.js
-│   └── translations.js
-└── services/
-    └── storage.js
-4. Mô tả các thành phần và đoạn code chính
-4.1. App.js -- Thành phần chính
-App.js kết hợp các component, quản lý trạng thái cài đặt, tải dữ liệu
-khi ứng dụng khởi động, tự động lưu dữ liệu khi có thay đổi và hiển thị
-hộp thoại xác nhận khôi phục.
 
-Quản lý trạng thái cài đặt:
+My Settings/
+
+├── App.js
+
+├── components/
+
+│   ├── ProfileSettings.js
+
+│   ├── ThemeSettings.js
+
+│   └── NotificationSettings.js
+
+├── constants/
+
+│   ├── colors.js
+
+│   └── translations.js
+
+└── services/
+
+    └── storage.js
+    
+## 4. Mô tả các thành phần và đoạn code chính
+
+## 4.1. App.js -- Thành phần chính
+
+- App.js kết hợp các component, quản lý trạng thái cài đặt, tải dữ liệu khi ứng dụng khởi động, tự động lưu dữ liệu khi có thay đổi và hiển thị hộp thoại xác nhận khôi phục.
+
+- Quản lý trạng thái cài đặt:
+
 const [settings, setSettings] = useState({
   ...DEFAULT_SETTINGS,
 });
 
 const [isReady, setIsReady] = useState(false);
 const [showResetModal, setShowResetModal] = useState(false);
-Tải cấu hình đã lưu khi mở ứng dụng:
+
+- Tải cấu hình đã lưu khi mở ứng dụng:
+
 useEffect(() => {
   const restoreSettings = async () => {
     try {
@@ -74,13 +89,17 @@ useEffect(() => {
 
   restoreSettings();
 }, []);
-Tự động lưu khi cấu hình thay đổi:
+
+- Tự động lưu khi cấu hình thay đổi:
+
 useEffect(() => {
   if (isReady) {
     saveSettings(settings);
   }
 }, [settings, isReady]);
-Kết hợp các component:
+
+- Kết hợp các component:
+
 <ProfileSettings
   settings={settings}
   setSettings={setSettings}
@@ -104,8 +123,10 @@ Kết hợp các component:
   t={t}
   fontScale={fontScale}
 />
-Hình ảnh giao diện tổng thể:
-Thêm ảnh chụp màn hình ứng dụng tại docs/images/home-settings.png.
+
+## Hình ảnh giao diện tổng thể:
+
+<img src="images/Giao-dien.jpg" width="300">
 
 
 4.2. ProfileSettings.js -- Thông tin cá nhân
