@@ -129,6 +129,14 @@ NotebookApp/
 
 <img src="images/SearchBar.jpg" width="300">
 
+- Hình ảnh tìm kiếm theo tên **Danh mục**
+
+<img src="images/SearchBar.1.jpg" width="300">
+
+- Hình ảnh tìm kiếm theo tên **Danh sách**
+
+<img src="images/SearchBar.2.jpg" width="300">
+
 **4.4. Statistics -- Thống kê và lọc danh mục**
 
 **Chức năng:** 
