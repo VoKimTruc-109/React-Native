@@ -45,12 +45,20 @@ NotebookApp/
 
 **4. Các component và thay đổi giao diện**
 
-**4.1. Header -- Phần đầu ứng dụng**
+**4.1. Giao diện tổng quan :** 
+
+Ảnh dưới đây là ảnh chụp giao diện ứng dụng được cung cấp trong quá trình thực hiện dự án.
+
+**Hình ảnh Giao diện**
+
+<img src="images/Giao-dien.jpg" width="300">
+
+**4.2. Header -- Phần đầu ứng dụng**
 
 **Chức năng:** 
 
 - Hiển thị tên ứng dụng MY NOTEBOOK, biểu tượng quyển sổ.
-- Thay đổi giao diện: Sử dụng nền vàng, biểu tượng đặt trong ô trắng bo góc, tên ứng dụng in đậm và phần mô tả ngắn.
+- Sử dụng nền vàng, biểu tượng đặt trong ô trắng bo góc, tên ứng dụng in đậm và phần mô tả ngắn.
 - Bố cục được thu gọn để dành nhiều không gian hơn cho danh sách ghi chú.
 
 **Đoạn code minh họa:**
@@ -77,57 +85,135 @@ NotebookApp/
       </View>
     </View>
 
-Đoạn code trên minh họa cấu trúc hiển thị; đối chiếu với Header.js
-thực tế nếu tên biến hoặc cách bố trí trong dự án khác.
+**Hình ảnh Header**
 
-4.2. SearchBar -- Tìm kiếm và thêm ghi chú
-Chức năng: Nhập từ khóa tìm kiếm và mở biểu mẫu tạo ghi chú mới.
+<img src="images/Header.jpg" width="300">
 
-Thay đổi giao diện: Thanh tìm kiếm chiếm khoảng 70% chiều ngang, nút
-Thêm chiếm khoảng 30%. Nút Thêm dùng màu vàng chủ đạo, bo góc và có biểu
-tượng dấu cộng.
+**4.3. SearchBar -- Tìm kiếm và thêm ghi chú**
 
-Đoạn code minh họa:
-<TextInput
-  value={searchText}
-  onChangeText={onSearch}
-  placeholder="Tìm kiếm..."
-/>
+**Chức năng:**
 
-<TouchableOpacity onPress={onAdd}>
-  <Text>＋ Thêm</Text>
-</TouchableOpacity>
-4.3. Statistics -- Thống kê và lọc danh mục
-Chức năng: Hiển thị số lượng ghi chú và số lượng theo danh mục; cho
-phép chọn danh mục để lọc danh sách.
+- Nhập từ khóa tìm kiếm và mở biểu mẫu tạo ghi chú mới.
+- Thanh tìm kiếm chiếm khoảng 70% chiều ngang, nút Thêm chiếm khoảng 30%.
+- Nút Thêm dùng màu vàng chủ đạo, bo góc và có biểu tượng dấu cộng.
 
-Thay đổi giao diện: Các thông tin thống kê được trình bày thành
-những khu vực/chip dễ quan sát. Danh mục đang chọn được làm nổi bật bằng
-màu vàng.
+**Đoạn code minh họa:**
 
-Luồng xử lý minh họa:
-<Statistics
-  selectedCategory={selectedCategory}
-  onSelectCategory={handleSelectCategory}
-/>
-4.4. NoteCard -- Thẻ ghi chú
-Chức năng: - Hiển thị mã ghi chú, danh mục, thời gian cập nhật, tiêu
-đề và nội dung. - Chạm vào thẻ để mở chức năng chỉnh sửa. - Vuốt sang
-phải để hiện nút xóa màu đỏ. - Trong chế độ chọn nhiều, chạm thẻ để đánh
-dấu chọn hoặc bỏ chọn.
+      <Text style={styles.searchIcon}>🔍</Text>
 
-Thay đổi giao diện: Thẻ có nền trắng, viền màu kem, góc bo tròn. Mã
-ghi chú nằm ở hàng đầu; danh mục và thời gian nằm ở hàng kế tiếp. Tiêu
-đề được in đậm, nội dung hiển thị tối đa hai dòng.
+      <TextInput
+        style={styles.input}
+        placeholder="Tìm kiếm..."
+        placeholderTextColor="#8C8577"
+        value={value}
+        onChangeText={onChangeText}
+        autoCorrect={false}
+        returnKeyType="search"
+        numberOfLines={1}
+      />
 
-Đoạn code hiển thị mã ghi chú:
+        <TouchableOpacity
+          style={[
+            styles.addButton,
+            selectionMode && styles.disabledButton,
+          ]}
+          onPress={openAddModal}
+          disabled={loading || processing || selectionMode}
+          activeOpacity={0.8}
+        >
+          <Text style={styles.addButtonIcon}>＋</Text>
+          <Text style={styles.addButtonText}>Thêm</Text>
+        </TouchableOpacity>
+
+**Hình ảnh SearchBar** 
+
+<img src="images/SearchBar.jpg" width="300">
+
+**4.4. Statistics -- Thống kê và lọc danh mục**
+
+**Chức năng:** 
+
+- Hiển thị số lượng ghi chú và số lượng theo danh mục; cho phép chọn danh mục để lọc danh sách.
+- Các thông tin thống kê được trình bày thành những khu vực/chip dễ quan sát.
+- Danh mục đang chọn được làm nổi bật bằng màu vàng.
+
+**Đoạn code minh họa:**
+
+  const statistics = {};
+
+  notes.forEach((note) => {
+    const category = note.category?.trim() || 'Chưa phân loại';
+    statistics[category] = (statistics[category] || 0) + 1;
+  });
+
+  const categoryList = Object.entries(statistics);handleSelectCategory}
+
+
+       <TouchableOpacity
+        style={[
+          styles.totalCard,
+          selectedCategory === null && styles.totalCardActive,
+        ]}
+        activeOpacity={0.8}
+        onPress={() => onSelectCategory?.(null)}
+        >
+
+**Hình ảnh Statistics** 
+
+<img src="images/Statistics.jpg" width="300">
+        
+**4.5. NoteCard -- Thẻ ghi chú**
+
+**Chức năng:** 
+
+- Hiển thị mã ghi chú, danh mục, thời gian cập nhật, tiêu đề và nội dung.
+- Chạm vào thẻ để mở chức năng chỉnh sửa.
+- Vuốt sang phải để hiện nút xóa màu đỏ.
+- Trong chế độ chọn nhiều, chạm thẻ để đánh dấu chọn hoặc bỏ chọn.
+
+**Giao diện:** 
+
+- Thẻ có nền trắng, viền màu kem, góc bo tròn.
+- Mã ghi chú nằm ở hàng đầu; danh mục và thời gian nằm ở hàng kế tiếp.
+- Tiêu đề được in đậm, nội dung hiển thị tối đa hai dòng.
+
+**Đoạn code minh họa:**
+
+- Hiển thị mã ghi chú, danh mục, thời gian cập nhật, tiêu đề và nội dung.
+
+{/* MÃ GHI CHÚ */}
 <View style={styles.idContainer}>
   <Text style={styles.idLabel}>MÃ GHI CHÚ</Text>
   <Text style={styles.idText} numberOfLines={1}>
     {note.id || 'Chưa có mã'}
   </Text>
 </View>
-Đoạn code xử lý chạm thẻ:
+
+{/* DANH MỤC VÀ NGÀY CẬP NHẬT */}
+<View style={styles.topRow}>
+  <View style={styles.categoryBadge}>
+    <Text style={styles.categoryText} numberOfLines={1}>
+      {note.category || 'Chưa phân loại'}
+    </Text>
+  </View>
+
+  <Text style={styles.date}>
+    {formatDate(note.updatedAt)}
+  </Text>
+</View>
+
+{/* TIÊU ĐỀ */}
+<Text style={styles.title} numberOfLines={1}>
+  {note.title}
+</Text>
+
+{/* NỘI DUNG */}
+<Text style={styles.content} numberOfLines={2}>
+  {note.content}
+</Text>>
+
+- Chạm vào thẻ để mở chức năng chỉnh sửa.
+
 const handlePress = () => {
   if (selectionMode) {
     onToggleSelect?.(note.id);
@@ -141,15 +227,40 @@ const handlePress = () => {
 
   onEdit?.(note);
 };
-Đoạn code xử lý vuốt:
+
+- Đoạn giao diện gọi hàm khi người dùng chạm:
+
+<Pressable
+  style={styles.cardContent}
+  onPress={handlePress}
+>
+
+- Đoạn nhận diện thao tác vuốt:
+
 const panResponder = useRef(
   PanResponder.create({
     onMoveShouldSetPanResponder: (_, gesture) =>
       Math.abs(gesture.dx) > 8 &&
       Math.abs(gesture.dx) > Math.abs(gesture.dy),
 
+    onPanResponderMove: (_, gesture) => {
+      const nextX = isOpen.current
+        ? SWIPE_DISTANCE + gesture.dx
+        : gesture.dx;
+
+      translateX.setValue(
+        Math.max(0, Math.min(SWIPE_DISTANCE, nextX))
+      );
+    },
+
     onPanResponderRelease: (_, gesture) => {
-      const shouldOpen = gesture.dx > 35;
+      let shouldOpen = isOpen.current;
+
+      if (gesture.dx > 35) {
+        shouldOpen = true;
+      } else if (gesture.dx < -25) {
+        shouldOpen = false;
+      }
 
       isOpen.current = shouldOpen;
 
@@ -160,44 +271,183 @@ const panResponder = useRef(
     },
   })
 ).current;
-4.5. NoteList -- Danh sách ghi chú
-Chức năng: Hiển thị danh sách ghi chú bằng FlatList, hỗ trợ cuộn
-và kết xuất từng ghi chú thông qua NoteCard.
 
-Đoạn code minh họa:
+- Đoạn hiển thị nút xóa:
+
+{!selectionMode && (
+  <View style={styles.deleteBackground}>
+    <TouchableOpacity
+      style={styles.deleteButton}
+      onPress={handleDelete}
+      activeOpacity={0.8}
+    >
+      <Text style={styles.trashIcon}>🗑️</Text>
+    </TouchableOpacity>
+  </View>
+)}
+
+- Đoạn xử lý chọn/bỏ chọn:
+
+if (selectionMode) {
+  onToggleSelect?.(note.id);
+  return;
+}
+
+- Đoạn hiển thị dấu tích:
+
+{selectionMode && (
+  <View style={styles.selectionRow}>
+    <View
+      style={[
+        styles.checkbox,
+        selected && styles.checkboxSelected,
+     ]}
+    >
+      {selected && (
+        <Text style={styles.checkIcon}>✓</Text>
+      )}
+    </View>
+
+    <Text style={styles.selectHint}>
+      {selected ? 'Đã chọn ghi chú' : 'Chạm để chọn'}
+    </Text>
+  </View>
+)}
+
+**Hình ảnh NoteCard** 
+
+- Hiển thị mã ghi chú, danh mục, thời gian cập nhật, tiêu đề và nội dung.
+
+<img src="images/NoteCard.1.jpg" width="300">
+
+- Chạm vào thẻ để mở chức năng chỉnh sửa.
+
+<img src="images/NoteCard.2.jpg" width="300">
+
+- Vuốt sang phải để hiện nút xóa màu đỏ.
+
+<img src="images/NoteCard.3.jpg" width="300">
+
+- Trong chế độ chọn nhiều, chạm thẻ để đánh dấu chọn hoặc bỏ chọn.
+
+<img src="images/NoteCard.4.jpg" width="300">
+
+**4.6. NoteList -- Danh sách ghi chú**
+
+**Chức năng:**
+
+- Hiển thị danh sách ghi chú bằng FlatList, hỗ trợ cuộn và kết xuất từng ghi chú thông qua NoteCard.
+
+**Đoạn code minh họa:**
+
 <FlatList
   data={notes}
-  keyExtractor={(item) => item.id}
+  keyExtractor={(item) => item.id.toString()}
+  extraData={{ selectionMode, selectedNoteIds }}
+
   renderItem={({ item }) => (
     <NoteCard
       note={item}
       onEdit={onEdit}
       onDelete={onDelete}
+      selectionMode={selectionMode}
+      selected={selectedNoteIds.includes(item.id)}
+      onToggleSelect={onToggleSelect}
     />
   )}
-/>
-4.6. BackupControls -- Sao lưu, khôi phục và quản lý dữ liệu
-Chức năng: Cung cấp các thao tác tải lại dữ liệu, sao lưu, khôi phục
-và xóa dữ liệu ghi chú. Chức năng chọn và xóa nhiều thẻ được kết nối với
-trạng thái quản lý lựa chọn trong App.js.
 
-Thay đổi giao diện: Các thao tác được bố trí thành những nút biểu
-tượng nhỏ gọn, đồng bộ với tông màu vàng -- kem. Thao tác xóa dữ liệu
-cần có bước xác nhận trước khi thực hiện.
-
-Đoạn code kết nối minh họa:
-<BackupControls
-  onBackup={handleBackup}
-  onRestore={handleRestore}
-  onReload={initializeNotes}
-  onDeleteFile={handleDeleteFile}
-  onSelectDelete={handleDeleteSelected}
+  showsVerticalScrollIndicator={false}
+  contentContainerStyle={styles.listContent}
 />
-5. Quản lý dữ liệu với storage.js
-Ứng dụng sử dụng expo-file-system/legacy để thao tác với hai tệp:
+
+**Hình ảnh NoteList với 10 ghi chú** 
+
+<img src="images/NoteList.jpg" width="300">
+
+**4.7. BackupControls -- Sao lưu, khôi phục và quản lý dữ liệu**
+
+**Chức năng:**
+
+- Cung cấp các thao tác tải lại dữ liệu, sao lưu, khôi phục và xóa dữ liệu ghi chú.
+- Chức năng chọn và xóa nhiều thẻ được kết nối với trạng thái quản lý lựa chọn trong App.js.
+
+**Giao diện:**
+
+- Các thao tác được bố trí thành những nút biểu tượng nhỏ gọn, đồng bộ với tông màu vàng-kem.
+- Thao tác xóa dữ liệu cần có bước xác nhận trước khi thực hiện.
+
+**Đoạn code minh họa:**
+
+- Cung cấp các thao tác tải lại dữ liệu, sao lưu, khôi phục và xóa dữ liệu ghi chú.
+
+const actions = [
+  {
+    icon: '↻',
+    label: 'Tải lại',
+    color: '#9B7617',
+    background: '#FFF0BD',
+    onPress: onReload,
+  },
+  {
+    icon: '☁',
+    label: 'Sao lưu',
+    color: '#9B7617',
+    background: '#FFF0BD',
+    onPress: onBackup,
+  },
+  {
+    icon: '↓',
+    label: 'Khôi phục',
+    color: '#9B7617',
+    background: '#FFF0BD',
+    onPress: onRestore,
+  },
+  {
+    icon: '☷',
+    label: 'Chọn xóa',
+    color: '#C33E36',
+    background: '#FCE6E3',
+    onPress: onSelectDelete,
+  },
+];
+
+- Thao tác xóa dữ liệu cần có bước xác nhận trước khi thực hiện.
+
+const confirmDeleteFile = () => {
+  Alert.alert(
+    'Xóa dữ liệu',
+    'Bạn có chắc chắn muốn xóa toàn bộ dữ liệu ghi chú hiện tại không?',
+    [
+      {
+        text: 'Hủy',
+        style: 'cancel',
+      },
+      {
+        text: 'Xóa',
+        style: 'destructive',
+        onPress: onDeleteFile,
+      },
+    ]
+  );
+};
+
+**Hình ảnh BackupControls** 
+
+<img src="images/BackupControls.1.jpg" width="300">
+
+- Thao tác xóa dữ liệu cần có bước xác nhận trước khi thực hiện.
+
+<img src="images/BackupControls.2.jpg" width="300">
+
+**5. Quản lý dữ liệu với storage.js**
+
+Ứng dụng sử dụng expo-file-system/legacy để thao tác với hai tệp: 
 - notes.json: dữ liệu ghi chú chính.
 - notes-backup.json: dữ liệu sao lưu.
-Khai báo đường dẫn:
+- Xử lý trường hợp tệp dữ liệu không tồn tại hoặc JSON không hợp lệ.
+
+**Đoạn code minh họa:**
+
 import * as FileSystem from 'expo-file-system/legacy';
 
 const NOTES_FILE =
@@ -205,7 +455,9 @@ const NOTES_FILE =
 
 const BACKUP_FILE =
   FileSystem.documentDirectory + 'notes-backup.json';
-Lưu dữ liệu:
+  
+- Lưu dữ liệu:
+
 export const saveNotes = async (notes) => {
   try {
     if (!isValidNotes(notes)) {
@@ -217,34 +469,161 @@ export const saveNotes = async (notes) => {
       JSON.stringify(notes, null, 2)
     );
 
+    console.log('Đã lưu notes.json thành công!');
     return true;
   } catch (error) {
     console.log('Lỗi lưu ghi chú:', error);
     return false;
   }
 };
-Đọc dữ liệu:
-const content =
-  await FileSystem.readAsStringAsync(NOTES_FILE);
 
-const data = JSON.parse(content);
-Sao lưu và khôi phục: backupNotes() đọc dữ liệu từ notes.json
-rồi ghi sang notes-backup.json. restoreNotes() đọc tệp sao lưu, kiểm
-tra dữ liệu và ghi trở lại notes.json.
-6. Mã ghi chú tự động
-Mã ghi chú theo định dạng:
-NOTE + YYYYMMDD + số thứ tự
-Ví dụ:
-NOTE2026120901
-NOTE2026120902
+- Đọc dữ liệu:
+
+export const loadNotes = async () => {
+  try {
+    const fileInfo =
+      await FileSystem.getInfoAsync(NOTES_FILE);
+
+    if (!fileInfo.exists) {
+      await saveNotes(initialNotes);
+      return initialNotes;
+    }
+
+    const content =
+      await FileSystem.readAsStringAsync(NOTES_FILE);
+
+    const data = JSON.parse(content);
+
+    if (!isValidNotes(data)) {
+      console.log('Dữ liệu JSON không hợp lệ!');
+      await saveNotes(initialNotes);
+      return initialNotes;
+    }
+
+    console.log('Đọc notes.json thành công!');
+    return data;
+  } catch (error) {
+    console.log('Lỗi đọc dữ liệu:', error);
+    await saveNotes(initialNotes);
+    return initialNotes;
+  }
+};
+
+- Sao lưu
+
+export const backupNotes = async () => {
+  try {
+    const fileInfo =
+      await FileSystem.getInfoAsync(NOTES_FILE);
+
+    if (!fileInfo.exists) {
+      console.log('Không tìm thấy notes.json để sao lưu!');
+      return false;
+    }
+
+    const content =
+      await FileSystem.readAsStringAsync(NOTES_FILE);
+
+    const data = JSON.parse(content);
+
+    if (!isValidNotes(data)) {
+      console.log('Dữ liệu notes.json không hợp lệ!');
+      return false;
+    }
+
+    await FileSystem.writeAsStringAsync(
+      BACKUP_FILE,
+      JSON.stringify(data, null, 2)
+    );
+
+    console.log('Sao lưu thành công!');
+    return true;
+  } catch (error) {
+    console.log('Lỗi sao lưu:', error);
+    return false;
+  }
+};
+
+- Khôi phục:
+
+export const restoreNotes = async () => {
+  try {
+    const backupInfo =
+      await FileSystem.getInfoAsync(BACKUP_FILE);
+
+    if (!backupInfo.exists) {
+      console.log('Không tìm thấy file sao lưu!');
+      return null;
+    }
+
+    const content =
+      await FileSystem.readAsStringAsync(BACKUP_FILE);
+
+    const data = JSON.parse(content);
+
+    if (!isValidNotes(data)) {
+      console.log('File sao lưu không hợp lệ!');
+      return null;
+    }
+
+    const success = await saveNotes(data);
+
+    if (!success) {
+      return null;
+    }
+
+    console.log('Khôi phục thành công!');
+    return data;
+  } catch (error) {
+    console.log('Lỗi khôi phục:', error);
+    return null;
+  }
+};
+
+- Hàm backupNotes() kiểm tra sự tồn tại của tệp notes.json, sau đó đọc dữ liệu, kiểm tra tính hợp lệ và ghi dữ liệu vào tệp notes-backup.json để tạo bản sao lưu.
+- Hàm restoreNotes() kiểm tra tệp sao lưu có tồn tại hay không, đọc và kiểm tra dữ liệu, sau đó sử dụng hàm saveNotes() để ghi dữ liệu đã khôi phục trở lại notes.json.
+
+**Hình ảnh storage** 
+
+- Lưu dữ liệu:
+
+<img src="images/storage.1.jpg" width="300">
+
+- Đọc dữ liệu:
+
+<img src="images/storage.2.jpg" width="300">
+
+- Sao lưu:
+
+<img src="images/storage.3.jpg" width="300">
+
+- Khôi phục:
+
+<img src="images/storage.4.jpg" width="300">
+
+
+**6. Mã ghi chú tự động**
+
+- Mã ghi chú theo định dạng: NOTE + YYYYMMDD + số thứ tự
+- Ví dụ:
+
+NOTE2026120901,
+NOTE2026120902,
 NOTE2026120903
-Trong đó: - NOTE: tiền tố mã ghi chú. - 2026: năm. - 12: tháng. -
-09: ngày. - 01: số thứ tự ghi chú trong ngày.
 
-Mã được tạo tự động khi mở biểu mẫu thêm ghi chú. Khi chỉnh sửa ghi chú,
-mã hiện tại được giữ nguyên.
+Trong đó: 
+- NOTE: tiền tố mã ghi chú.
+- 2026: năm.
+- 12: tháng.
+- 09: ngày.
+- 01: số thứ tự ghi chú trong ngày.
 
-Đoạn code tạo mã theo ngày:
+- Mã được tạo tự động khi mở biểu mẫu thêm ghi chú. Khi chỉnh sửa ghi chú, mã hiện tại được giữ nguyên.
+
+**Đoạn code minh họa:**
+
+- Tạo mã ghi chú tự động theo ngày
+
 const generateNoteId = () => {
   const now = new Date();
 
@@ -259,85 +638,122 @@ const generateNoteId = () => {
   );
 
   const maxNumber = todayNotes.reduce((max, note) => {
-    const match = new RegExp(`^${datePrefix}(\\d+)$`).exec(
-      String(note.id)
-    );
-
-    return match
-      ? Math.max(max, Number(match[1]))
-      : max;
+    const number = Number(String(note.id).slice(datePrefix.length));
+    return Number.isFinite(number) ? Math.max(max, number) : max;
   }, 0);
 
   return `${datePrefix}${String(maxNumber + 1).padStart(2, '0')}`;
 };
-Khi chuyển đổi mã cũ, cần lưu ý sao lưu dữ liệu trước khi ghi mã mới.
-Không xóa hoặc tạo lại ghi chú chỉ để đổi mã.
 
-7. Quản lý trạng thái trong App.js
-App.js là component chính, kết nối các component giao diện và các hàm
-trong storage.js.
+- Hiển thị mã tự động trên từng thẻ ghi chú
 
-Một số trạng thái chính:
-const [notes, setNotes] = useState([]);
-const [selectedCategory, setSelectedCategory] = useState('Tất cả');
-const [selectionMode, setSelectionMode] = useState(false);
-const [selectedNoteIds, setSelectedNoteIds] = useState([]);
-Tải dữ liệu khi ứng dụng khởi tạo:
+<View style={styles.idContainer}>
+  <Text style={styles.idLabel}>
+    MÃ GHI CHÚ
+  </Text>
+
+  <Text
+    style={styles.idText}
+    numberOfLines={1}
+  >
+    {note.id || 'Chưa có mã'}
+  </Text>
+</View>
+
+**Hình ảnh Mã ghi chú tự động** 
+
+- Mã được tạo tự động khi mở biểu mẫu thêm ghi chú.
+
+<img src="images/Ma-ghi-chu.1.jpg" width="300">
+
+- Khi chỉnh sửa ghi chú, mã hiện tại được giữ nguyên.
+
+<img src="images/Ma-ghi-chu.2.jpg" width="300">
+
+- Hiển thị mã tự động trên thẻ ghi chú.
+
+<img src="images/Ma-ghi-chu.3.jpg" width="300">
+
+**7. Quản lý trạng thái trong App.js**
+
+App.js là component chính, kết nối các component giao diện và các hàm trong storage.js.
+
+**Một số trạng thái chính:**
+
+export default function App() {
+  const [notes, setNotes] = useState([]);
+  const [searchText, setSearchText] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState(null);
+
+  const [loading, setLoading] = useState(true);
+  const [processing, setProcessing] = useState(false);
+  const [message, setMessage] = useState('Đang khởi tạo ứng dụng...');
+
+  // Chọn nhiều ghi chú
+  const [selectionMode, setSelectionMode] = useState(false);
+  const [selectedNoteIds, setSelectedNoteIds] = useState([]);
+
+  // Thêm ghi chú
+  const [addVisible, setAddVisible] = useState(false);
+  const [newId, setNewId] = useState('');
+  const [newTitle, setNewTitle] = useState('');
+  const [newContent, setNewContent] = useState('');
+  const [newCategory, setNewCategory] = useState('');
+
+  // Sửa ghi chú
+  const [editVisible, setEditVisible] = useState(false);
+  const [editingNote, setEditingNote] = useState(null);
+  const [editId, setEditId] = useState('');
+  const [editTitle, setEditTitle] = useState('');
+  const [editContent, setEditContent] = useState('');
+  const [editCategory, setEditCategory] = useState('');
+
+**Tải dữ liệu khi ứng dụng khởi tạo:**
+
 useEffect(() => {
   initializeNotes();
 }, []);
-8. Hình ảnh giao diện
-8.1. Giao diện tổng quan
-Ảnh dưới đây là ảnh chụp giao diện ứng dụng được cung cấp trong quá
-trình thực hiện dự án.
 
-8.2. Các ảnh cần bổ sung khi kiểm thử
-Để báo cáo thể hiện đầy đủ sự thay đổi của từng component, hãy chụp và
-bổ sung ảnh thực tế vào thư mục images/:
-  Tên ảnh đề xuất                     Nội dung cần chụp
-  header.png                        Header và nút cài đặt
+const initializeNotes = async () => {
+  try {
+    setLoading(true);
 
-  search-add.png                    Thanh tìm kiếm và nút Thêm
+    const data = await loadNotes();
 
-  statistics.png                    Thống kê và bộ lọc danh mục
+    if (!Array.isArray(data)) {
+      throw new Error('Dữ liệu ghi chú không hợp lệ.');
+    }
 
-  note-card.png                     Thẻ ghi chú có mã, danh mục, ngày,
-tiêu đề và nội dung
+    setNotes(data);
+    setMessage(`Đã tải ${data.length} ghi chú từ notes.json`);
+  } catch (error) {
+    console.log('Lỗi khởi tạo:', error);
+    setMessage('Không thể đọc dữ liệu ghi chú.');
 
-  swipe-delete.png                  Thẻ sau khi vuốt để hiện nút xóa
+    Alert.alert(
+      'Lỗi dữ liệu',
+      'Không thể đọc danh sách ghi chú. Vui lòng kiểm tra lại notes.json.'
+    );
+  } finally {
+    setLoading(false);
+  }
+};
 
-  selection-mode.png                Giao diện chọn nhiều ghi chú
+9. Kiểm thử các chức năng
+- Tạo ghi chú mới.
+- Mã ghi chú được tạo tự động.
+- Chỉnh sửa ghi chú và giữ nguyên mã.
+- Tìm kiếm theo từ khóa.
+- Lọc ghi chú theo danh mục.
+- Chạm thẻ để chỉnh sửa.
+- Vuốt thẻ để xóa.
+- Chọn nhiều ghi chú và xóa các ghi chú đã chọn.
+- Dữ liệu vẫn còn sau khi khởi động lại ứng dụng.
+- Sao lưu dữ liệu thành công.
+- Khôi phục dữ liệu thành công.
+- Xử lý trường hợp tệp dữ liệu không tồn tại hoặc JSON không hợp lệ.
 
-  backup-controls.png               Các nút sao lưu, khôi phục và quản
-lý dữ liệu
-edit-note.png                     Biểu mẫu thêm và chỉnh sửa ghi chú
-Ví dụ chèn ảnh sau khi đã thêm ảnh vào thư mục:
-![Thẻ ghi chú](images/note-card.png)
-9. Kiểm thử chức năng
-Đánh dấu các mục sau sau khi đã kiểm tra trên ứng dụng:
-- [ ] Tạo ghi chú mới.
-- [ ] Mã ghi chú được tạo tự động.
-- [ ] Chỉnh sửa ghi chú và giữ nguyên mã.
-- [ ] Tìm kiếm theo từ khóa.
-- [ ] Lọc ghi chú theo danh mục.
-- [ ] Chạm thẻ để chỉnh sửa.
-- [ ] Vuốt thẻ để xóa.
-- [ ] Chọn nhiều ghi chú và xóa các ghi chú đã chọn.
-- [ ] Dữ liệu vẫn còn sau khi khởi động lại ứng dụng.
-- [ ] Sao lưu dữ liệu thành công.
-- [ ] Khôi phục dữ liệu thành công.
-- [ ] Xử lý trường hợp tệp dữ liệu không tồn tại hoặc JSON không hợp
-  lệ.
-- [ ] Chuyển đổi mã cũ sang định dạng mã mới và kiểm tra dữ liệu không
-  bị mất.
 10. Kết luận
-Ứng dụng MY NOTEBOOK được xây dựng theo hướng chia nhỏ giao diện thành
-các component để dễ quản lý và bảo trì. Dữ liệu được lưu bằng JSON thông
-qua expo-file-system/legacy, đồng thời có chức năng sao lưu và khôi
-phục. Giao diện vàng -- kem giúp các khu vực chức năng đồng bộ và dễ
+- Ứng dụng MY NOTEBOOK được xây dựng theo hướng chia nhỏ giao diện thành các component để dễ quản lý và bảo trì. Dữ liệu được lưu bằng JSON thông qua **expo-file-system/legacy**, đồng thời có chức năng sao lưu và khôi phục.
+- Giao diện vàng -- kem giúp các khu vực chức năng đồng bộ và dễ
 quan sát.
-
-Lưu ý: Các đoạn code minh họa trong tài liệu cần được đối chiếu với
-phiên bản cuối cùng của từng file trong Expo Snack trước khi nộp báo
-cáo. Ảnh tổng quan được đính kèm; các ảnh component còn lại cần chụp từ
-phiên bản ứng dụng đã hoàn thiện.
