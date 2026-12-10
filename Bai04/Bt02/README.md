@@ -16,43 +16,67 @@
 - useState, useEffect, useRef: quản lý trạng thái và vòng đời component.
 
 **3. Cấu trúc thư mục**
-"text"
 
 NotebookApp/
+
 ├── components/
+
 │   ├── Header.js
+
 │   ├── SearchBar.js
+
 │   ├── Statistics.js
+
 │   ├── NoteCard.js
+
 │   ├── NoteList.js
+
 │   └── BackupControls.js
+
 ├── services/
+
 │   └── storage.js
+
 ├── App.js
+
 ├── package.json
+
 └── README.md
 
-"""
-4. Các component và thay đổi giao diện
-4.1. Header -- Phần đầu ứng dụng
-Chức năng: Hiển thị tên ứng dụng MY NOTEBOOK, biểu tượng quyển sổ và
-nút cài đặt.
+**4. Các component và thay đổi giao diện**
 
-Thay đổi giao diện: Sử dụng nền vàng, biểu tượng đặt trong ô trắng
-bo góc, tên ứng dụng in đậm và phần mô tả ngắn. Bố cục được thu gọn để
-dành nhiều không gian hơn cho danh sách ghi chú.
+**4.1. Header -- Phần đầu ứng dụng**
 
-Đoạn code minh họa trong JSX:
-<View style={styles.header}>
-  <View style={styles.logoContainer}>
-    <Text style={styles.logo}>📒</Text>
-  </View>
+**Chức năng:** 
 
-  <View style={styles.headerText}>
-    <Text style={styles.title}>MY NOTEBOOK</Text>
-    <Text style={styles.subtitle}>Quản lý ghi chú</Text>
-  </View>
-</View>
+- Hiển thị tên ứng dụng MY NOTEBOOK, biểu tượng quyển sổ.
+- Thay đổi giao diện: Sử dụng nền vàng, biểu tượng đặt trong ô trắng bo góc, tên ứng dụng in đậm và phần mô tả ngắn.
+- Bố cục được thu gọn để dành nhiều không gian hơn cho danh sách ghi chú.
+
+**Đoạn code minh họa:**
+
+    <View style={styles.container}>
+      <StatusBar
+        backgroundColor="#F5C542"
+        barStyle="dark-content"
+      />
+
+      <View style={styles.logoContainer}>
+        <Text style={styles.logo}>📒</Text>
+      </View>
+
+      <View style={styles.textContainer}>
+        <Text style={styles.title}>MY NOTEBOOK</Text>
+        <Text style={styles.subtitle}>
+          Quản lý ghi chú
+        </Text>
+      </View>
+
+      <View style={styles.badge}>
+        <Text style={styles.badgeText}>🐼</Text>
+      </View>
+    </View>
+
 Đoạn code trên minh họa cấu trúc hiển thị; đối chiếu với Header.js
 thực tế nếu tên biến hoặc cách bố trí trong dự án khác.
 
