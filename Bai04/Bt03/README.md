@@ -432,8 +432,8 @@ const rows = await db.getAllAsync(
 
 **Ảnh Kiểm tra lưu dữ liệu 1**
 
-<img src="images/kiem-tra-luu-du-lieu-1.jpg" width="300">
+<img src="images/kiem-tra-luu-du-lieu.1.jpg" width="300">
 
 **Ảnh Kiểm tra lưu dữ liệu 1**
 
-<img src="images/kiem-tra-luu-du-lieu-2.jpg" width="300">
+<img src="images/kiem-tra-luu-du-lieu.2.jpg" width="300">
