@@ -1,5 +1,7 @@
 ## VKT TRAVEL -- Ứng dụng khám phá du lịch
 
+Link ứng dụng từ Expo: https://snack.expo.dev/@vkt-109/-travellingapp
+
 ## 1. Giới thiệu
 
 - **VKT TRAVEL** là ứng dụng di động hỗ trợ người dùng khám phá các địa điểm du lịch, xem thông tin chi tiết, lưu địa điểm yêu thích và xem thông tin cá nhân.
