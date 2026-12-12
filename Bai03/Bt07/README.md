@@ -1,5 +1,7 @@
 ## GPS APP -- Ứng dụng theo dõi hành trình bằng GPS
 
+Link ứng dụng từ Expo: https://snack.expo.dev/@vkt-109/gpsapp
+
 **1. Giới thiệu**
 
 - GPS APP là ứng dụng di động được xây dựng bằng React Native và Expo.
