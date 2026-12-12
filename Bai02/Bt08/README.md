@@ -65,7 +65,7 @@ Ba tab chính của ứng dụng là Trang chủ, Yêu thích và Cá nhân.
 
 Drawer chứa các mục Giới thiệu, Cài đặt và Liên hệ.
 
-<img src="images/drawer Navigation.jpg" width="300">
+<img src="images/drawer-navigation.jpg" width="300">
 
 ## 5. Các component bắt buộc
 
