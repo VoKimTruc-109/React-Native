@@ -1,5 +1,7 @@
 # BÀI 4 -- ỨNG DỤNG QUẢN LÝ SINH VIÊN (STUDENT MANAGER)
 
+ Link ứng dụng từ Expo: https://snack.expo.dev/@vkt-109/studentapp
+
 ## 1. Giới thiệu
 
 - **Student Manager** là ứng dụng quản lý lớp học và sinh viên được xây dựng bằng React Native trên Expo Snack.
