@@ -1,5 +1,7 @@
 ## MY NOTEBOOK -- Ứng dụng quản lý ghi chú
 
+Link ứng dụng từ Expo: https://snack.expo.dev/@vkt-109/notebookapp
+
 **1. Giới thiệu:**
 
 - **MY NOTEBOOK** là ứng dụng quản lý ghi chú được xây dựng bằng React Native và Expo Snack. Ứng dụng cho phép người dùng tạo, xem, tìm kiếm, chỉnh sửa, phân loại, chọn nhiều và xóa ghi chú. Dữ liệu được lưu trong tệp notes.json; người dùng có thể sao lưu và khôi phục dữ liệu.
