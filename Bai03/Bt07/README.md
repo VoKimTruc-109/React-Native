@@ -62,10 +62,6 @@ GPS APP/
 
 │   └── distance.js
 
-├── images/
-
-│   ├── giao-dien.png
-
 └── README.md
 
 **5. Chức năng và cách hoạt động**
